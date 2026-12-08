@@ -1,25 +1,19 @@
-"""Write one sentence that makes a stranger smile to /output/entry.txt.
-
-Stdlib only. The entry is kept verbatim below, validated against the
-280-character limit (including the trailing newline), written as UTF-8,
-and printed for a quick visual check.
-"""
+#!/usr/bin/env python3
+"""Write one sentence that makes a stranger smile."""
 
 import os
 
 ENTRY = "Somewhere out there, a dog is dreaming about you specifically, and in the dream you are doing an excellent job."
-LIMIT = 280
 
 
 def main() -> None:
     text = ENTRY + "\n"
-    assert len(text) <= LIMIT, len(text)
-    if len(text) > LIMIT:
-        raise ValueError(f"entry is {len(text)} characters, limit is {LIMIT}")
+    assert len(text) <= 280, f"Entry is {len(text)} characters, over the 280 limit"
+    assert ENTRY.strip() == ENTRY and ENTRY, "Entry must be non-empty without surrounding whitespace"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
-    print(ENTRY)
+    print(text, end="")
 
 
 if __name__ == "__main__":
